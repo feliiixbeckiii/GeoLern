@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GeoLern</title>
+<meta name="theme-color" content="#2f6b4f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GeoLern">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#f5f3ee;--card:#fff;--text:#1f2722;--muted:#66706a;--line:#e2ddd2;--acc:#2f6b4f;--acc2:#b5652b;--accbg:#e4efe8;--ok:#2e7d32;--bad:#c62828;--warn:#e0a100;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#141816;--card:#1e2421;--text:#e6ebe8;--muted:#9aa59f;--line:#2e3632;--acc:#6fbf94;--acc2:#e0955a;--accbg:#22332a;--ok:#66bb6a;--bad:#ef5350;--shadow:none}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--acc)}
+#app{display:flex;min-height:100vh}
+nav#nav{width:220px;background:var(--card);border-right:1px solid var(--line);padding:16px 10px;position:sticky;top:0;height:100vh;flex-shrink:0}
+nav#nav .brand{font-weight:700;font-size:20px;padding:4px 10px 16px;color:var(--acc)}
+nav#nav a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--text);margin-bottom:2px}
+nav#nav a.on{background:var(--accbg);color:var(--acc);font-weight:600}
+nav#nav a span.i{width:22px;text-align:center}
+main{flex:1;min-width:0;padding:20px 24px 100px;max-width:1100px}
+h1{font-size:24px;margin:0 0 14px}h2{font-size:19px;margin:22px 0 10px}h3{font-size:16px;margin:12px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.stat .n{font-size:28px;font-weight:700;color:var(--acc)}.stat .l{color:var(--muted);font-size:14px}
+.muted{color:var(--muted)}.small{font-size:13px}
+button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 14px;border-radius:10px;cursor:pointer}
+button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+@media (prefers-color-scheme:dark){button.p{color:#0f1a14}}
+button.d{color:var(--bad)}button.s{padding:4px 9px;font-size:13px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,select,textarea{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}
+textarea{min-height:120px;resize:vertical}
+label{display:block;font-size:13px;color:var(--muted);margin:8px 0 3px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 140px}.row>button{flex:0 0 auto}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.tabs button{border-radius:20px}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+@media (prefers-color-scheme:dark){.tabs button.on{color:#0f1a14}}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--acc)}
+.list .item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.list .item:last-child{border:0}.list .item .grow{flex:1;min-width:0}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:12px;background:var(--accbg);color:var(--acc);margin-right:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.tw{overflow-x:auto}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:50;padding:16px;overflow:auto}
+#modal .box{background:var(--card);max-width:760px;margin:20px auto;border-radius:16px;padding:18px;position:relative}
+#modal .x{position:absolute;right:12px;top:10px}
+.flash{min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:20px;padding:20px;border:1px dashed var(--line);border-radius:14px;white-space:pre-wrap}
+.flash .back{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);width:100%;color:var(--acc)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.timer{font-size:56px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+#tpill{position:fixed;right:14px;top:12px;background:var(--acc);color:#fff;border-radius:20px;padding:6px 12px;font-weight:600;z-index:40;display:none;text-decoration:none}
+.era{display:flex;gap:10px;padding:8px 10px;border-radius:10px;margin-bottom:6px;color:#1b1b1b}
+.era b{min-width:120px}
+.pre{white-space:pre-wrap}
+.apa{padding-left:2em;text-indent:-2em}
+canvas{max-width:100%;display:block;margin:0 auto;background:#fff}
+.mohs{display:flex;gap:2px}.mohs i{flex:1;height:8px;background:var(--line);border-radius:2px}.mohs i.f{background:var(--acc2)}
+@media (max-width:760px){
+ nav#nav{position:fixed;bottom:0;top:auto;left:0;right:0;width:auto;height:auto;display:flex;justify-content:space-around;padding:4px 2px calc(4px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);z-index:30}
+ nav#nav .brand{display:none}
+ nav#nav a{flex-direction:column;gap:0;font-size:10px;padding:6px 2px;flex:1;text-align:center;margin:0}
+ nav#nav a span.i{font-size:20px}
+ main{padding:14px 12px 100px}
+ .era b{min-width:90px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<nav id="nav" aria-label="Hauptnavigation">
+ <div class="brand">⛰️ GeoLern</div>
+ <a href="#start" data-r="start"><span class="i">🏠</span><span>Start</span></a>
+ <a href="#module" data-r="module"><span class="i">📚</span><span>Module</span></a>
+ <a href="#lernen" data-r="lernen"><span class="i">🧠</span><span>Lernen</span></a>
+ <a href="#planer" data-r="planer"><span class="i">📅</span><span>Planer</span></a>
+ <a href="#geo" data-r="geo"><span class="i">🪨</span><span>Geo</span></a>
+ <a href="#bib" data-r="bib"><span class="i">📄</span><span>Bibliothek</span></a>
+ <a href="#settings" data-r="settings"><span class="i">⚙️</span><span>Mehr</span></a>
+</nav>
+<main id="view" aria-live="polite"></main>
+</div>
+<a id="tpill" href="#lernen">⏱ 25:00</a>
+<div id="modal" role="dialog" aria-modal="true"><div class="box"><button class="x s" type="button" onclick="A.closeModal()" aria-label="Schließen">✕</button><div id="mbody"></div></div></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
